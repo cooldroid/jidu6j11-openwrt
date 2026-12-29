@@ -1,77 +1,57 @@
 # One package per line. "#" starts a comment. A leading "-" removes a package.
 
-# --- USB storage ---
-kmod-usb-storage
-kmod-usb-storage-uas
-kmod-usb-storage-extras
-block-mount
-blkid
-fdisk
-dosfstools
-usbutils
-kmod-fs-ksmbd
-
-# --- Filesystems and charset support for USB drives ---
-kmod-fs-ext4
-kmod-fs-vfat
-kmod-fs-exfat
-kmod-fs-ntfs3
-kmod-nls-utf8
-kmod-nls-cp437
-kmod-nls-iso8859-1
-
-# --- USB network adapters / phone tethering ---
-kmod-usb-net-cdc-ether
-kmod-usb-net-rndis
-kmod-usb-net-rtl8152
-kmod-usb-net-asix-ax88179
-kmod-usb-net-ipheth
-
-# --- Network kmods ---
-kmod-wireguard
-kmod-tun
-kmod-zram
-kmod-nat46
-kmod-nf-conntrack-netlink
-kmod-nft-compat
-kmod-ip6tables
-kmod-ipt-ipset
-kmod-ipt-core
-kmod-ipt-conntrack-extra
-kmod-ipt-ipopt
-miniupnpd-nftables
-
-# --- Mesh routing (batman-adv) ---
-kmod-batman-adv
-batctl-full
-
-# --- Certificates (luci and luci-ssl are in base.diffconfig) ---
-ca-bundle
-
-# --- SQM / CAKE (FEAT-1, repo issue #1). Installed but DISABLED by default:
-# sqm-scripts ships its only queue with enabled '0'; see files/etc/uci-defaults/80-sqm-wan.
-kmod-sched-core             # tc qdisc/classifier/action core (ingress qdisc, u32, act_mirred)
-kmod-sched-cake             # CAKE shaper
-kmod-ifb                    # IFB device so CAKE can shape WAN ingress (download)
-tc-tiny                     # tc binary; enough for sqm-scripts (no bpf/xtables), smallest tc variant
-sqm-scripts                 # SQM framework (/etc/config/sqm, init script, hotplug)
-luci-app-sqm                # LuCI page: Network > SQM QoS
-
-
-# --- Wi-Fi security (FEAT-2) ---
-# Full mbedTLS wpad replaces the target default wpad-basic-mbedtls. Same TLS
-# library (no new libs). Adds 802.11v (WNM/BSS transition), WPA2/3-Enterprise
-# (EAP/RADIUS), 802.11s mesh, DPP. Basic already has WPA3-SAE, OWE, 11r, 11w, 11k.
+# --- Wi-Fi security (FT fix carried in patches/openwrt/) ---
 -wpad-basic-mbedtls
-wpad-mbedtls
+wpad-openssl
+
+# --- AP steering ---
+usteer
+luci-app-usteer
+
+# --- DNS / DHCP ---
+-dnsmasq
+dnsmasq-full
+adguardhome
+
+# --- Captive portal (openNDS) ---
+opennds
+kmod-nf-conntrack-netlink
+
+# --- WAN ---
+ppp-mod-pppoe
+
+# --- VPN / remote access ---
+kmod-wireguard
+wireguard-tools
+luci-proto-wireguard
+tailscale
+luci-app-tailscale-community
+
+# --- Traffic shaping ---
+kmod-sched-cake
+kmod-ifb
+tc-full
+kmod-nf-flow
+
+# --- USB storage and filesystems ---
+kmod-usb-storage-uas
+block-mount
+dosfstools
+e2fsprogs
+exfatprogs
+lsblk
+kmod-fs-ext4
+kmod-fs-exfat
+kmod-fs-vfat
 
 # --- Tools ---
-htop
-nano
-curl
-iperf3
 ethtool
 ip-full
+iw-full
+luci-app-wol
+openssh-sftp-server
+owut
+luci-app-package-manager
+
+# --- Compressed swap ---
 zram-swap
-tcpdump-mini
-luci-app-upnp
