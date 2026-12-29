@@ -96,7 +96,7 @@ jobs:
     - name: Prepare tree
       env:
         VARIANT: ${{ matrix.variant }}
-        KMODS_URL: https://sahilb69.github.io/jidu6j11-openwrt/kmods/${{ needs.check.outputs.tag }}-${{ matrix.variant }}/packages.adb
+        KMODS_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/kmods/${{ needs.check.outputs.tag }}-${{ matrix.variant }}/packages.adb
       run: bash scripts/prepare.sh
 
     - name: Download sources

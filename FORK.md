@@ -14,7 +14,7 @@ carries a small, deliberately layered delta. Upstream remains mergeable:
 | openNDS fix | `patches/packages/0001-opennds-dedupe-dhcp-nds-list-entries.patch` | Carries the live-tested `nft_set()` dedup fix (del_list before each add_list of `dhcp.nds_*` names/domains) as quilt patch slot 900 in `net/opennds`. Applied by `prepare.sh` to `feeds/packages`. **Delete once openNDS dedupes upstream.** |
 | Package set | `config/extra-packages.txt` | Mirrors the installed packages of my main router (audited 2026-12-29). This file is the designated per-fork customization point upstream. |
 | Device scope | `config/base.diffconfig` | Only `jiorouter_ax6000-jidu6811` is enabled (the only SKU I flash). `KEEP bdf/` untouched — extra board files are harmless and keep the diff minimal. |
-| Manual builds only | `.github/workflows/build.yml` | The `schedule:` trigger is removed; builds run only via manual `workflow_dispatch`. `SKUS`/`EXPECTED_DEVICES` are scoped to 6811 to match `base.diffconfig`. |
+| Manual builds only | `.github/workflows/build.yml` | The `schedule:` trigger is removed; builds run only via manual `workflow_dispatch`. `SKUS`/`EXPECTED_DEVICES` are scoped to 6811 to match `base.diffconfig`. The preconfigured `KMODS_URL` is derived from `${{ github.repository_owner }}`/`${{ github.event.repository.name }}` so images point at *this* fork's gh-pages kmods feed, not upstream's. |
 
 ### Not changed on purpose
 
