@@ -1,0 +1,68 @@
+From e7e928b417008292a9c76acf62845dcece9354f4 Mon Sep 17 00:00:00 2001
+From: cooldroid <cooldroid@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 10:32:18 +0530
+Subject: [PATCH] opennds: dedupe dhcp.nds_* list entries in nft_set (quilt
+ patch)
+
+nft_set() in forward_authentication_service/libs/libopennds.sh stages
+`uci add_list dhcp.nds_$nftsetname.name/domain=...` on every openNDS
+restart or firewall reload and never dedupes, so identical entries pile
+up in /etc/config/dhcp whenever any unrelated `uci commit` sweeps the
+staged changes in.
+
+Carry the fix as a quilt patch (patches/ dir is applied by the standard
+OpenWrt package build) at slot 900. Live-tested on OpenWrt with openNDS
+11.2.0: restart x2 + fw4 reload -> 1 name entry each, zero staged dhcp
+changes.
+
+When openNDS dedupes upstream, delete this patch.
+---
+ .../900-dedup-dhcp-nds-list-entries.patch     | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 net/opennds/patches/900-dedup-dhcp-nds-list-entries.patch
+
+diff --git a/net/opennds/patches/900-dedup-dhcp-nds-list-entries.patch b/net/opennds/patches/900-dedup-dhcp-nds-list-entries.patch
+new file mode 100644
+index 0000000..f714fdf
+--- /dev/null
++++ b/net/opennds/patches/900-dedup-dhcp-nds-list-entries.patch
+@@ -0,0 +1,36 @@
++opennds: dedupe dhcp.nds_* list entries in nft_set
++
++nft_set() stages `uci add_list dhcp.nds_$nftsetname.name/domain=...` on
++every openNDS restart or firewall reload and never dedupes, so identical
++walledgarden/blocklist entries pile up in /etc/config/dhcp whenever any
++unrelated `uci commit` sweeps the staged changes in.
++
++Delete the exact value immediately before adding it (same
++staged-but-uncommitted model as the surrounding code; del_list of a
++missing value is a no-op, so first runs are unaffected).
++
++Carried from a live-tested fix on OpenWrt 11.2.0 (openNDS 11.2.0);
++drops trivially when openNDS dedupes upstream.
++
++diff --git a/forward_authentication_service/libs/libopennds.sh b/forward_authentication_service/libs/libopennds.sh
++index 0f1db6a..1af551f 100755
++--- a/forward_authentication_service/libs/libopennds.sh
+++++ b/forward_authentication_service/libs/libopennds.sh
++@@ -1718,6 +1718,8 @@ nft_set () {
++ 					echo $ucicmd | uci -q batch
++ 					ucicmd="set dhcp.nds_$nftsetname='ipset'"
++ 					echo $ucicmd | uci -q batch
+++					ucicmd="del_list dhcp.nds_$nftsetname.name='$nftsetname'"
+++					echo $ucicmd | uci -q batch
++ 					ucicmd="add_list dhcp.nds_$nftsetname.name='$nftsetname'"
++ 					echo $ucicmd | uci -q batch
++ 					ucicmd="set dhcp.nds_$nftsetname.table='nds_filter'"
++@@ -1728,6 +1730,8 @@ nft_set () {
++ 					domains=$fqdns
++ 
++ 					for domain in $domains; do
+++						ucicmd="del_list dhcp.nds_$nftsetname.domain='$domain'"
+++						echo $ucicmd | uci -q batch
++ 						ucicmd="add_list dhcp.nds_$nftsetname.domain='$domain'"
++ 						echo $ucicmd | uci -q batch
++ 					done
+-- 
+2.50.1 (Apple Git-155)
+
