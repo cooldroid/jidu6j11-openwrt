@@ -47,46 +47,6 @@ Architecture: aarch64_cortex-a53
 Installed-Size: 8220
 Description: Utility for appending and extracting firmware metadata and signatures
 
-Package: ipq-wifi-jiorouter_ax6000-jidu6111
-Version: 2026.12.29~f59b9a53-r1
-Depends: libc
-Provides: ipq-wifi-jiorouter_ax6000-jidu6111-any
-Source: feeds/base/firmware/ipq-wifi
-Section: firmware
-Architecture: aarch64_cortex-a53
-Installed-Size: 262468
-Description: The JioRouter AX6000 JIDU6111 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6111. Do not install it for any other device!
-
-Package: ipq-wifi-jiorouter_ax6000-jidu6411
-Version: 2026.12.29~f59b9a53-r1
-Depends: libc
-Provides: ipq-wifi-jiorouter_ax6000-jidu6411-any
-Source: feeds/base/firmware/ipq-wifi
-Section: firmware
-Architecture: aarch64_cortex-a53
-Installed-Size: 262468
-Description: The JioRouter AX6000 JIDU6411 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6411. Do not install it for any other device!
-
-Package: ipq-wifi-jiorouter_ax6000-jidu6611
-Version: 2026.12.29~f59b9a53-r1
-Depends: libc
-Provides: ipq-wifi-jiorouter_ax6000-jidu6611-any
-Source: feeds/base/firmware/ipq-wifi
-Section: firmware
-Architecture: aarch64_cortex-a53
-Installed-Size: 262468
-Description: The JioRouter AX6000 JIDU6611 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6611. Do not install it for any other device!
-
-Package: ipq-wifi-jiorouter_ax6000-jidu6711
-Version: 2026.12.29~f59b9a53-r1
-Depends: libc
-Provides: ipq-wifi-jiorouter_ax6000-jidu6711-any
-Source: feeds/base/firmware/ipq-wifi
-Section: firmware
-Architecture: aarch64_cortex-a53
-Installed-Size: 262468
-Description: The JioRouter AX6000 JIDU6711 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6711. Do not install it for any other device!
-
 Package: ipq-wifi-jiorouter_ax6000-jidu6811
 Version: 2026.12.29~f59b9a53-r1
 Depends: libc
@@ -96,16 +56,6 @@ Section: firmware
 Architecture: aarch64_cortex-a53
 Installed-Size: 262468
 Description: The JioRouter AX6000 JIDU6811 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6811. Do not install it for any other device!
-
-Package: ipq-wifi-jiorouter_ax6000-jidu6911
-Version: 2026.12.29~f59b9a53-r1
-Depends: libc
-Provides: ipq-wifi-jiorouter_ax6000-jidu6911-any
-Source: feeds/base/firmware/ipq-wifi
-Section: firmware
-Architecture: aarch64_cortex-a53
-Installed-Size: 262468
-Description: The JioRouter AX6000 JIDU6911 requires board-specific, reference ("cal") data that is not yet present in the upstream wireless firmware distribution. This package supplies board-2.bin file(s) that, in the interim, overwrite those supplied by the ath10k-firmware-* packages. This is package is only necessary for the JioRouter AX6000 JIDU6911. Do not install it for any other device!
 
 Package: kernel
 Version: 6.18.71~66c9c2b004e0881e20613bdb1497f6e4-r1
